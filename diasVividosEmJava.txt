@@ -1,0 +1,37 @@
+/* Faça um programa em Java que leia o nome de uma pessoa e seu dia, mês e ano de 
+nascimento. Leve em conta o dia de hoje, 19/08/2025, considere o mês com 30 dias e não é 
+nescessário levar em consideração anos bissextos.*/
+
+package com.mycompany.diasvividosjava;
+
+import java.util.Scanner;
+
+public class Diasvividosjava {
+
+    public static void main(String[] args){
+    Scanner entrada = new Scanner( System.in);        
+            
+            
+    String nome;
+        int diaNascimento, mesNascimento, anoNascimento, diasVividos, diasAntesNascimento, diasAteNascimento;
+        int diaHoje = 19, anoHoje = 2025, mesHoje = 8;
+                
+        System.out.print("Digite seu nome: ");
+        nome = entrada.nextLine();
+        
+        System.out.print("Digite o dia do seu nascimento: ");
+        diaNascimento = entrada.nextInt();
+        
+        System.out.print("Digite o mes do seu nascimento: ");
+        mesNascimento = entrada.nextInt();
+        
+        System.out.print("Digite o ano do seu nascimento: ");
+        anoNascimento = entrada.nextInt();
+        
+        int diasAteHoje = (anoHoje - 1) * 360 + ( mesHoje - 1 ) * 30 + diaHoje;
+        diasAteNascimento = (anoNascimento - 1) * 360 + ( mesNascimento - 1 ) * 30 + diaNascimento;
+        diasVividos = diasAteHoje - diasAteNascimento;
+        
+        System.out.println("\n" + nome + " viveu " + diasVividos + " dias!\n");
+    }    
+}
